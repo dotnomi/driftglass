@@ -1,0 +1,11 @@
+{
+  "description": {
+    "message": "Calm, floating, rounded cards for mail, compose, calendar, tasks, address book and chat. Light and dark, follows your system."
+  },
+  "description_light": {
+    "message": "Calm, floating, rounded cards for mail, compose, calendar, tasks, address book and chat. Always light."
+  },
+  "description_dark": {
+    "message": "Calm, floating, rounded cards for mail, compose, calendar, tasks, address book and chat. Always dark."
+  }
+}

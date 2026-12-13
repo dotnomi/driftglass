@@ -1,0 +1,11 @@
+{
+  "description": {
+    "message": "Ruhige, schwebende Karten. Für Mail, Verfassen, Kalender, Aufgaben, Adressbuch und Chat. Hell und dunkel, folgt dem System."
+  },
+  "description_light": {
+    "message": "Ruhige, schwebende Karten. Für Mail, Verfassen, Kalender, Aufgaben, Adressbuch und Chat. Immer hell."
+  },
+  "description_dark": {
+    "message": "Ruhige, schwebende Karten. Für Mail, Verfassen, Kalender, Aufgaben, Adressbuch und Chat. Immer dunkel."
+  }
+}

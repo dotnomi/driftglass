@@ -1,0 +1,80 @@
+{
+  "manifest_version": 2,
+  "name": "Driftglass",
+  "description": "__MSG_description__",
+  "version": "1.0.0",
+  "author": "dotnomi",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "driftglass@dotnomi.github.io",
+      "strict_min_version": "140.0"
+    }
+  },
+  "icons": {
+    "32": "icon.svg",
+    "64": "icon.svg"
+  },
+  "theme": {
+    "colors": {
+      "frame": "#e6eef7",
+      "frame_inactive": "#e6eef7",
+      "tab_background_text": "#242424",
+      "toolbar": "#e6eef7",
+      "toolbar_text": "#242424",
+      "icons": "#242424",
+      "tab_line": "#0f6cbd",
+      "tab_selected": "#ffffff",
+      "tab_text": "#242424",
+      "toolbar_field": "#ffffff",
+      "toolbar_field_text": "#242424",
+      "toolbar_field_border": "#ffffff",
+      "toolbar_field_focus": "#ffffff",
+      "toolbar_field_text_focus": "#242424",
+      "toolbar_field_border_focus": "#0f6cbd",
+      "popup": "#ffffff",
+      "popup_text": "#242424",
+      "popup_border": "#d1d1d1",
+      "popup_highlight": "#ebf3fc",
+      "popup_highlight_text": "#242424",
+      "sidebar": "#e6eef7",
+      "sidebar_text": "#242424",
+      "sidebar_border": "#e6eef7",
+      "sidebar_highlight": "#0f6cbd",
+      "sidebar_highlight_text": "#ffffff"
+    }
+  },
+  "dark_theme": {
+    "colors": {
+      "frame": "#111920",
+      "frame_inactive": "#111920",
+      "tab_background_text": "#ffffff",
+      "toolbar": "#111920",
+      "toolbar_text": "#ffffff",
+      "icons": "#ffffff",
+      "tab_line": "#62abf5",
+      "tab_selected": "#1c242c",
+      "tab_text": "#ffffff",
+      "toolbar_field": "#222b34",
+      "toolbar_field_text": "#ffffff",
+      "toolbar_field_border": "#222b34",
+      "toolbar_field_focus": "#222b34",
+      "toolbar_field_text_focus": "#ffffff",
+      "toolbar_field_border_focus": "#62abf5",
+      "popup": "#222b34",
+      "popup_text": "#ffffff",
+      "popup_border": "#3a4753",
+      "popup_highlight": "#123f66",
+      "popup_highlight_text": "#ffffff",
+      "sidebar": "#111920",
+      "sidebar_text": "#ffffff",
+      "sidebar_border": "#111920",
+      "sidebar_highlight": "#62abf5",
+      "sidebar_highlight_text": "#0a0a0a"
+    }
+  },
+  "theme_experiment": {
+    "stylesheet": "driftglass.css"
+  },
+  "default_locale": "en",
+  "homepage_url": "https://github.com/dotnomi/driftglass"
+}

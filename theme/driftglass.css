@@ -1,0 +1,1382 @@
+/* Driftglass, loaded into every Thunderbird window */
+
+:root {
+  --dg-canvas: light-dark(#e6eef7, #111920);
+  --dg-card: light-dark(#ffffff, #1c242c);
+  --dg-action: light-dark(#0f6cbd, #115ea3);
+  --dg-action-hover: light-dark(#115ea3, #0f6cbd);
+  --dg-action-active: #0c3b5e;
+  --dg-brand: light-dark(#0f6cbd, #62abf5);
+  --dg-selected: light-dark(#d7e8fa, #123f66);
+  --dg-selected-unfocused: light-dark(#e8edf3, #2b3641);
+  --dg-hover: light-dark(#f2f6fb, #25303a);
+  --dg-subtle: light-dark(#f7fafd, #18202a);
+  --dg-stroke: light-dark(#e4e9ef, #2c3742);
+  --dg-text: light-dark(#242424, #ffffff);
+  --dg-text-2: light-dark(#56616c, #a3b0bd);
+  --dg-shadow: 0 1px 3px light-dark(rgb(11 42 69 / 0.12), rgb(0 0 0 / 0.35));
+  --dg-gap: 10px;
+  --dg-radius: 12px; /* cards */
+  --dg-radius-s: 8px; /* rows, inputs, buttons, tabs */
+  --dg-radius-pill: 16px; /* primary buttons, search */
+  --dg-splitter: 6px;
+
+  /* Surfaces and text */
+  --color-surface-base: var(--dg-card) !important;
+  --color-surface-raised: var(--dg-card) !important;
+  --color-surface-subtle: var(--dg-subtle) !important;
+  --color-surface-lower: var(--dg-canvas) !important;
+  --color-surface-deep: light-dark(#dde5ee, #33404c) !important;
+  --color-surface-border: var(--dg-stroke) !important;
+  --color-surface-border-intense: light-dark(#cbd4de, #46535f) !important;
+  --color-text-base: var(--dg-text) !important;
+  --color-text-secondary: light-dark(#424a52, #cfd7df) !important;
+  --color-text-muted: var(--dg-text-2) !important;
+  --color-text-brand: var(--dg-brand) !important;
+  --color-text-highlight: var(--dg-brand) !important;
+  --color-primary-default: var(--dg-brand) !important;
+  --color-primary-hover: light-dark(#115ea3, #85bff8) !important;
+  --color-primary-pressed: light-dark(#0c3b5e, #479ef5) !important;
+  --color-primary-soft: light-dark(#ebf3fc, #0f2f4a) !important;
+
+  --layout-background-0: var(--dg-card) !important;
+  --layout-background-1: var(--dg-card) !important;
+  --layout-background-2: light-dark(#f2f6fb, #25303a) !important;
+  --layout-background-3: light-dark(#ffffff, #25303a) !important;
+  --layout-background-4: light-dark(#dde5ee, #33404c) !important;
+  --layout-color-1: var(--dg-text) !important;
+  --layout-border-0: var(--dg-stroke) !important;
+  --layout-border-1: light-dark(#cbd4de, #46535f) !important;
+
+  /* Buttons */
+  --button-border-radius: var(--dg-radius-s) !important;
+  --input-text-border-radius: var(--dg-radius-s) !important;
+  --button-primary-background-color: var(--dg-action) !important;
+  --button-primary-hover-background-color: var(--dg-action-hover) !important;
+  --button-primary-active-background-color: var(--dg-action-active) !important;
+  --button-primary-text-color: #ffffff !important;
+  --button-primary-border-color: transparent !important;
+  --link-color: var(--dg-brand) !important;
+
+  /* Spaces toolbar */
+  --spaces-bg-color: var(--dg-canvas) !important;
+  --spaces-bg-image: none !important;
+  --spaces-button-text-color: light-dark(#4b5865, #a3b0bd) !important;
+  --spaces-button-active-bg-color: var(--dg-card) !important;
+  --spaces-button-active-text-color: var(--dg-brand) !important;
+  --spaces-button-badge-bg-color: #c50f1f !important;
+
+  /* Message list */
+  --unread-color: var(--dg-brand) !important;
+  --unread-indicator-fill: var(--dg-brand) !important;
+  --unread-indicator-stroke: var(--dg-brand) !important;
+  --new-subject-color: var(--dg-brand) !important;
+  --listbox-border-radius: var(--dg-radius-s) !important;
+  --listbox-selected-bg: var(--dg-selected-unfocused) !important;
+  --listbox-focused-selected-bg: var(--dg-selected) !important;
+  --listbox-selected-color: var(--dg-text) !important;
+  --listbox-focused-selected-color: var(--dg-text) !important;
+  --listbox-hover: var(--dg-hover) !important;
+
+  /* Folder list */
+  --treeitem-background-selected: var(--dg-card) !important;
+  --treeitem-background-active: var(--dg-card) !important;
+  --treeitem-background-hover: light-dark(rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.06)) !important;
+  --treeitem-text-active: var(--dg-text) !important;
+  --folderpane-unread-count-background: transparent !important;
+  --folderpane-unread-count-text: var(--dg-brand) !important;
+  --folderpane-unread-new-count-background: transparent !important;
+  --folderpane-total-count-background: transparent !important;
+  --folderpane-total-count-text: var(--dg-text-2) !important;
+  --new-folder-color: var(--dg-brand) !important;
+}
+
+/* ---- Window, tabs, status bar ---- */
+
+unified-toolbar {
+  border-block-end: none !important;
+}
+
+#unifiedToolbar .search-bar {
+  --button-border-radius: var(--dg-radius-pill) !important;
+  max-inline-size: 520px;
+}
+
+#toolbar-menubar,
+#tabs-toolbar {
+  background: var(--dg-canvas) !important;
+  box-shadow: none !important;
+  color: var(--dg-text) !important;
+}
+
+#tabs-toolbar {
+  padding-block: 0 6px !important;
+}
+
+.tabmail-tab {
+  border-radius: var(--dg-radius-s) !important;
+  margin-inline-end: 3px !important;
+  box-shadow: none !important;
+
+  &[selected] {
+    box-shadow: var(--dg-shadow) !important;
+  }
+}
+
+.tab-line {
+  display: none;
+}
+
+#tabmail,
+#messengerBody,
+#tabpanelcontainer,
+#tabpanelcontainer > *,
+.contentTabInstance,
+.chromeTabInstance {
+  background: var(--dg-canvas) !important;
+}
+
+#status-bar {
+  background-color: var(--dg-canvas) !important;
+  border-block-start: none !important;
+}
+
+/* The cards end one gap above the status bar. Let the bar reach into that gap
+ * so its buttons sit centred between the cards and the window edge. */
+#messengerWindow {
+  --dg-statusbar: 38px;
+
+  & #status-bar:not([collapsed="true"], [hidden]) {
+    position: relative;
+    z-index: 1;
+    align-items: center;
+    box-sizing: border-box;
+    block-size: var(--dg-statusbar);
+    margin-block-start: calc(-1 * var(--dg-gap));
+    background: transparent !important;
+
+    & hbox,
+    & calendar-modebox {
+      align-items: center;
+    }
+  }
+
+  & .spaces-toolbar:not([hidden]) {
+    padding-block-end: calc(
+      var(--dg-statusbar) / 2 - var(--spaces-icon-size) / 2 - var(--spaces-button-padding)
+    );
+  }
+
+  & .statusbarpanel:has(> #offline-status) {
+    padding: 0;
+  }
+
+  & :is(#offline-status, #calendar-status-todaypane-button) {
+    box-sizing: border-box;
+    min-block-size: 28px !important;
+    margin: 0 !important;
+    border: none !important;
+    border-radius: var(--dg-radius-s) !important;
+    box-shadow: none !important;
+    align-items: center;
+
+    &:hover {
+      background: var(--treeitem-background-hover) !important;
+    }
+  }
+
+  & #offline-status {
+    min-inline-size: 28px;
+    margin-inline-start: 4px !important;
+    padding: 0 6px !important;
+  }
+
+  & #calendar-status-todaypane-button {
+    margin-inline-end: 6px !important;
+    padding: 0 6px !important;
+  }
+
+  /* Tabs without cards of their own need the same gap at the bottom. */
+  & :is(#calendarItemPanel, .chromeTabInstance, .contentTabInstance[tabtoolbar="true"]) {
+    padding-block-end: var(--dg-gap);
+  }
+}
+
+/* ---- Spaces toolbar ---- */
+
+.spaces-toolbar:not([hidden]) {
+  border-inline-end-color: transparent !important;
+}
+
+.spaces-toolbar-button {
+  border-radius: var(--dg-radius-s) !important;
+
+  &.current {
+    box-shadow: var(--dg-shadow);
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset-inline-start: calc(-1 * var(--spaces-padding) + 1px);
+      inset-block: 5px;
+      inline-size: 3px;
+      border-radius: 3px;
+      background-color: var(--dg-brand);
+    }
+  }
+}
+
+/* ---- Shared ---- */
+
+body:is(:has(> #threadPane), :has(> #cardsPane)) {
+  background-color: var(--dg-canvas);
+  box-sizing: border-box;
+  padding: 2px var(--dg-gap) var(--dg-gap) 0;
+
+  &:dir(rtl) {
+    padding: 2px 0 var(--dg-gap) var(--dg-gap);
+  }
+
+  & > hr[is="pane-splitter"]:not(.splitter-collapsed) {
+    --splitter-content-size: var(--dg-gap);
+    --splitter-occupy-size: var(--dg-gap);
+    border-color: transparent;
+  }
+
+  & > :is(#folderPaneSplitter, #booksSplitter):not(.splitter-collapsed) {
+    --splitter-content-size: var(--dg-splitter);
+    --splitter-occupy-size: var(--dg-splitter);
+  }
+}
+
+.button.button-primary {
+  border-radius: var(--dg-radius-pill) !important;
+  min-block-size: 32px;
+  padding-inline-end: 18px;
+  font-weight: 600;
+  box-shadow: none !important;
+}
+
+:is(menupopup, panel):not(.autoscroller) {
+  --panel-border-radius: var(--dg-radius-s) !important;
+  --panel-background-color: light-dark(#ffffff, #222b34) !important;
+  --panel-border-color: light-dark(#cbd4de, #3a4753) !important;
+}
+
+notification-message {
+  border-radius: var(--dg-radius-s) !important;
+  overflow: hidden;
+  box-shadow: none !important;
+  --message-bar-background-color: light-dark(#ebf3fc, #16324a) !important;
+  --message-bar-text-color: var(--dg-text) !important;
+  --background-color-box-info: light-dark(#ebf3fc, #16324a) !important;
+
+  &[type="warning"] {
+    --message-bar-background-color: light-dark(#fdf3d8, #3d3317) !important;
+  }
+
+  &[type="success"] {
+    --message-bar-background-color: light-dark(#e4f3e4, #173a22) !important;
+    --icon-color-success: light-dark(#0e700e, #7fd08a) !important;
+  }
+
+  &:is([type="error"], [type="critical"]) {
+    --message-bar-background-color: light-dark(#fce8e9, #47191d) !important;
+    --icon-color-critical: light-dark(#b10e1c, #f1959b) !important;
+  }
+}
+
+.notificationbox-stack {
+  background-color: transparent !important;
+}
+
+:root tree > treechildren::-moz-tree-row {
+  background-color: transparent !important;
+  border-color: transparent !important;
+}
+
+:root tree > treechildren::-moz-tree-row(hover) {
+  background-color: var(--dg-hover) !important;
+}
+
+:root tree > treechildren::-moz-tree-row(selected) {
+  background-color: var(--dg-selected-unfocused) !important;
+}
+
+:root tree > treechildren::-moz-tree-row(selected, focus) {
+  background-color: var(--dg-selected) !important;
+}
+
+:root tree > treechildren::-moz-tree-cell-text(selected) {
+  color: var(--dg-text) !important;
+}
+
+/* No striped rows */
+:root tree > treechildren::-moz-tree-row(multicol, odd) {
+  background-color: transparent !important;
+}
+
+:root tree > treechildren::-moz-tree-row(multicol, odd, hover) {
+  background-color: var(--dg-hover) !important;
+}
+
+:root tree > treechildren::-moz-tree-row(multicol, odd, selected) {
+  background-color: var(--dg-selected-unfocused) !important;
+}
+
+:root tree > treechildren::-moz-tree-row(multicol, odd, selected, focus) {
+  background-color: var(--dg-selected) !important;
+}
+
+/* ---- Folder list ---- */
+
+#folderPaneHeaderBar {
+  padding: 4px 8px 8px !important;
+}
+
+#folderPaneWriteMessage {
+  min-block-size: 32px;
+  padding-inline-end: 18px !important;
+  border-radius: var(--dg-radius-pill) !important;
+  font-weight: 600;
+}
+
+#folderTree {
+  & .container {
+    border-radius: var(--dg-radius-s);
+    border-color: transparent !important;
+  }
+
+  & li.selected > .container {
+    box-shadow: var(--dg-shadow);
+  }
+
+  &:focus-visible li.current > .container,
+  & li.drop-target > .container {
+    border-color: var(--dg-brand) !important;
+  }
+
+  & li:not([data-server-type]) > .container > .icon {
+    --icon-color: var(--dg-text-2) !important;
+    fill: transparent;
+  }
+
+  & li.selected > .container > .icon {
+    --icon-color: var(--dg-brand) !important;
+    fill: color-mix(in srgb, var(--dg-brand) 22%, transparent);
+  }
+
+  & li.selected > .container > .name {
+    font-weight: 600;
+  }
+
+  & li .unread-count {
+    color: var(--folderpane-unread-count-text) !important;
+    background-color: transparent !important;
+    border-color: transparent !important;
+    font-size: 0.95em;
+  }
+}
+
+/* ---- Message list ---- */
+
+body > :is(#threadPane, #messagePane, #accountCentralBrowser) {
+  border-radius: var(--dg-radius);
+  background-color: var(--dg-card);
+  box-shadow: var(--dg-shadow);
+}
+
+.list-header-bar {
+  padding: 4px 8px;
+  border-block-end-color: transparent;
+}
+
+#quick-filter-bar {
+  background-color: var(--dg-card);
+}
+
+#threadTree thead,
+#threadTree thead :is(th, button) {
+  background-color: var(--dg-card) !important;
+}
+
+#threadTree[rows="thread-card"] {
+  padding-block: 2px 6px !important;
+
+  & .card-layout > td {
+    padding: 1px 8px !important;
+  }
+
+  & .card-layout .card-container {
+    border-color: transparent !important;
+    box-shadow: none !important;
+    background-color: transparent;
+    position: relative;
+  }
+
+  & .card-layout:hover .card-container {
+    background-color: var(--dg-hover);
+  }
+
+  & .card-layout.selected .card-container {
+    background-color: var(--dg-selected-unfocused);
+  }
+
+  & tbody:is(:focus, :focus-within) .card-layout.selected .card-container {
+    background-color: var(--dg-selected);
+  }
+
+  /* Keep the keyboard focus visible */
+  & tbody:focus .card-layout.current:not(.selected) .card-container {
+    border-color: var(--dg-brand) !important;
+  }
+
+  /* Unread: short blue bar, blue subject and date */
+  & .card-layout[data-properties~="unread"] .card-container {
+    &::before {
+      content: "";
+      position: absolute;
+      inset-inline-start: 2px;
+      inset-block: 28%;
+      inline-size: 3px;
+      border-radius: 3px;
+      background-color: var(--dg-brand);
+    }
+
+    & .read-status {
+      visibility: hidden;
+    }
+
+    & :is(.subject, .date) {
+      color: var(--dg-brand);
+      opacity: 1;
+    }
+
+    & .date {
+      font-weight: 600;
+    }
+  }
+
+  & .card-layout:not([data-properties~="unread"]) .card-container .sender {
+    font-weight: 400;
+  }
+}
+
+/* ---- Message view ---- */
+
+#messagepanebox,
+#singleMessage {
+  background-color: var(--dg-card) !important;
+}
+
+/* Mail bodies, the editor and the settings pages are separate documents that a
+ * theme can't style. Thunderbird paints them #18181b or #2a2a2e in dark mode, so
+ * lighten them up to the card colour behind. The #2a2a2e ones are lighter than
+ * the card and need a bit of contrast first to get below it. */
+@media (prefers-color-scheme: dark) {
+  #singleMessage {
+    isolation: isolate;
+  }
+
+  #messagepane {
+    mix-blend-mode: lighten;
+  }
+}
+
+#msgHeaderView {
+  container: message-header / inline-size;
+}
+
+#messageHeader {
+  --recipient-avatar-size: 36px;
+  padding: 16px 20px 12px !important;
+  row-gap: 8px !important;
+
+  & #headerSubjectSecurityContainer {
+    order: -1;
+    margin-block-end: 4px;
+  }
+
+  & #expandedsubjectBox {
+    font-size: 1.4em;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  & .message-header-view-button {
+    border-radius: var(--dg-radius-s) !important;
+    min-block-size: 28px;
+  }
+
+  & .toolbarbutton-1.message-header-view-button,
+  & .toolbarbutton-1.message-header-view-button > :is(.toolbarbutton-menubutton-button, .toolbarbutton-menubutton-dropmarker) {
+    border-color: transparent !important;
+  }
+}
+
+/* Not enough room for labels: icons only */
+@container message-header (inline-size < 800px) {
+  :is(.hdrArchiveButton, .hdrJunkButton, .hdrTrashButton, .hdrMoreButton) .toolbarbutton-text {
+    display: none;
+  }
+}
+
+/* Narrow reading pane: actions move into their own row above the subject */
+@container message-header (inline-size < 600px) {
+  #headerSenderToolbarContainer {
+    display: contents !important;
+  }
+
+  #header-view-toolbox {
+    order: -2;
+    justify-content: start !important;
+    margin-block: -6px 2px !important;
+    margin-inline-start: -6px !important;
+  }
+}
+
+:is(.hdrReplyToSenderButton, .hdrReplyButton, .hdrReplyAllButton, .hdrForwardButton, .hdrReplyListButton) .toolbarbutton-icon {
+  stroke: var(--dg-brand);
+}
+
+#mail-notification-top {
+  margin-inline: 20px;
+  border-block-end-color: var(--dg-stroke) !important;
+
+  & notification-message {
+    margin: 0 0 12px !important;
+  }
+}
+
+/* Start side only, so the scrollbar stays at the card's edge */
+#messagepane {
+  margin-block-start: 6px;
+  margin-inline-start: 12px;
+}
+
+/* A message in its own tab */
+#tabpanelcontainer browser[id^="mailMessageTabBrowser"] {
+  margin: 2px var(--dg-gap) var(--dg-gap) 0;
+  border-radius: var(--dg-radius);
+  box-shadow: var(--dg-shadow);
+  overflow: clip;
+}
+
+/* ---- Attachments ---- */
+
+#attachmentBar {
+  padding: 6px 14px !important;
+  background-color: transparent !important;
+}
+
+#attachmentList {
+  padding-inline: 14px !important;
+}
+
+.attachmentList {
+  background-color: var(--dg-card) !important;
+  gap: 4px;
+}
+
+.attachmentItem {
+  border-radius: var(--dg-radius-s) !important;
+  padding: 3px 8px !important;
+  margin: 2px;
+  background-color: var(--dg-hover);
+
+  &[selected],
+  .attachmentList:focus &[selected] {
+    background: var(--dg-selected) !important;
+    border-color: transparent !important;
+    color: var(--dg-text) !important;
+  }
+}
+
+:is(#attachmentList, #attachmentBucket) .attachmentItem[selected] {
+  background-color: var(--dg-selected) !important;
+  border-color: transparent !important;
+  outline-color: var(--dg-brand) !important;
+
+  &,
+  & * {
+    color: var(--dg-text) !important;
+  }
+}
+
+/* ---- Compose window ---- */
+
+#compose-toolbox {
+  border-block-end: none !important;
+
+  &::after {
+    display: none !important;
+  }
+}
+
+#composeToolbar2 {
+  padding: 8px 10px !important;
+
+  & toolbarbutton {
+    border-radius: var(--dg-radius-s);
+
+    &[checked] {
+      background-color: var(--dg-card) !important;
+      border-color: transparent !important;
+      box-shadow: var(--dg-shadow) !important;
+      color: var(--dg-brand);
+    }
+  }
+}
+
+#button-send {
+  background-color: var(--dg-action) !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: var(--dg-radius-pill) !important;
+  min-block-size: 32px;
+  padding-inline: 14px 18px !important;
+  margin-inline-end: 8px !important;
+  font-weight: 600;
+
+  & .toolbarbutton-icon {
+    fill: rgb(255 255 255 / 0.25) !important;
+    stroke: #ffffff !important;
+  }
+
+  &:not([disabled]):hover {
+    background-color: var(--dg-action-hover) !important;
+  }
+
+  &:not([disabled]):hover:active {
+    background-color: var(--dg-action-active) !important;
+  }
+
+  &[disabled] {
+    opacity: 1;
+    background-color: light-dark(#a9cbe9, #1d4161) !important;
+    color: light-dark(#ffffff, #8fa9c0) !important;
+  }
+}
+
+/* Hidden until Alt or F10, like in the main window */
+#compose-toolbar-menubar2 {
+  background-color: var(--dg-canvas) !important;
+  border: none !important;
+  padding: 4px 10px 0 !important;
+
+  &:not(:has(menu:is([_moz-menuactive], [open]))) {
+    block-size: 0 !important;
+    min-block-size: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+  }
+}
+
+#mail-menubar > menu {
+  border-radius: var(--dg-radius-s);
+  padding: 4px 10px !important;
+  color: var(--dg-text) !important;
+
+  &:is([_moz-menuactive], [open]) {
+    background-color: var(--dg-card) !important;
+    color: var(--dg-brand) !important;
+  }
+}
+
+/* One sheet behind headers, format bar and text */
+#composeContentBox {
+  margin-inline: 0 !important;
+  padding: 2px var(--dg-gap) 4px !important;
+  background-color: var(--dg-canvas) !important;
+  box-shadow: none !important;
+
+  &::before {
+    content: "";
+    grid-column: 3;
+    grid-row: 1 / 5;
+    border-radius: var(--dg-radius);
+    background-color: var(--dg-card);
+    box-shadow: var(--dg-shadow);
+  }
+}
+
+/* Let the sheet shrink when the contacts sidebar is open */
+#composeContentBox > :is(#MsgHeadersToolbar, #FormatToolbox, #messageArea, #attachmentArea) {
+  min-inline-size: 0;
+}
+
+#MsgHeadersToolbar {
+  background: transparent !important;
+  border: none !important;
+  padding: 10px 16px 0 6px !important;
+}
+
+.recipients-container {
+  row-gap: 0 !important;
+  padding-block: 0 !important;
+}
+
+#identityLabel,
+#subjectLabel,
+.address-label-container label {
+  color: var(--dg-text-2);
+}
+
+/* Header fields are rows with a thin line instead of boxes */
+#top-gradient-box,
+.address-row,
+#subject-box {
+  margin-inline-end: 0 !important;
+}
+
+#msgIdentity,
+.address-container,
+#msgSubject {
+  background-color: transparent !important;
+  color: var(--dg-text) !important;
+  border: none !important;
+  border-block-end: 1px solid var(--dg-stroke) !important;
+  border-radius: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+  margin-inline-end: 0 !important;
+  min-block-size: 38px !important;
+}
+
+#msgIdentity {
+  border-block-end-color: transparent !important;
+}
+
+.address-container[focused="true"],
+#msgSubject:focus,
+#msgIdentity:is([focused="true"], :focus-within) {
+  border-block-end-color: var(--dg-brand) !important;
+  box-shadow: 0 1px 0 var(--dg-brand) !important;
+}
+
+.address-label-container {
+  padding-block-start: 8px !important;
+}
+
+#msgSubject {
+  font-size: 1.1em;
+  font-weight: 600;
+}
+
+.address-pill:not(.editing, .invalid-address, .key-issue, [selected]) {
+  background-color: light-dark(#e6eef7, #2b3a48);
+}
+
+.address-pill {
+  border-radius: 12px !important;
+}
+
+.pill-indicator {
+  stroke: transparent !important;
+  margin-block: 0 !important;
+  margin-inline: 4px -2px !important;
+  inline-size: 7px;
+}
+
+button.recipient-button,
+#extraAddressRowsMenuButton {
+  color: var(--dg-brand);
+  background: transparent;
+  border-radius: var(--dg-radius-s);
+}
+
+#FormatToolbox {
+  background: transparent !important;
+  border: none !important;
+  margin: 8px 12px 6px;
+}
+
+#FormatToolbar {
+  flex-wrap: wrap;
+  min-inline-size: 0;
+  background-color: var(--dg-hover) !important;
+  border-radius: var(--dg-radius-s);
+  margin-inline: 0 !important;
+  padding: 3px 6px !important;
+  align-items: center;
+
+  & > menulist {
+    border-color: transparent !important;
+    background-color: transparent;
+    box-shadow: none !important;
+  }
+}
+
+/* Text and background colour swatches */
+.color-button {
+  border: 1px solid light-dark(#8a97a4, #7d8c9a) !important;
+  border-radius: 4px;
+}
+
+/* Without a chosen colour Thunderbird always shows white here, even if the
+ * message is dark */
+@media (prefers-color-scheme: dark) {
+  #BackgroundColorButton:is(:not([color]), [color=""])[style*="rgb(255, 255, 255)"] {
+    background-color: var(--dg-card) !important;
+  }
+}
+
+#headersSplitter {
+  border-color: transparent !important;
+}
+
+#messageArea {
+  background-color: var(--dg-card) !important;
+  border-end-start-radius: var(--dg-radius);
+  border-end-end-radius: var(--dg-radius);
+  overflow: hidden;
+  padding-inline: 10px;
+}
+
+#messageEditor {
+  background-color: transparent !important;
+}
+
+/* See the note in the message view section */
+@media (prefers-color-scheme: dark) {
+  #messageArea {
+    isolation: isolate;
+  }
+
+  #messageEditor {
+    filter: contrast(1.17);
+    mix-blend-mode: lighten;
+  }
+}
+
+#attachmentSplitter {
+  --splitter-content-size: var(--dg-gap) !important;
+  --splitter-occupy-size: var(--dg-gap) !important;
+  border-color: transparent !important;
+}
+
+#attachmentArea {
+  background-color: var(--dg-card);
+  border-radius: var(--dg-radius);
+  box-shadow: var(--dg-shadow);
+  overflow: hidden;
+
+  & > summary {
+    background-color: transparent !important;
+    color: var(--dg-text) !important;
+    padding: 8px 12px !important;
+  }
+}
+
+#attachmentBucket {
+  border: none !important;
+  background-color: transparent !important;
+  padding: 0 8px 8px !important;
+}
+
+#contactsSidebar {
+  background-color: var(--dg-card);
+  border-radius: var(--dg-radius);
+  box-shadow: var(--dg-shadow);
+  overflow: hidden;
+
+  & .sidebar-header {
+    background: transparent !important;
+    color: var(--dg-text) !important;
+    border: none !important;
+    block-size: 38px !important;
+    padding-inline: 10px 4px;
+    font-weight: 600;
+  }
+}
+
+#contactsBrowser {
+  background-color: var(--dg-card) !important;
+}
+
+#contactsSplitter:not(.splitter-collapsed) {
+  --splitter-content-size: var(--dg-gap) !important;
+  --splitter-occupy-size: var(--dg-gap) !important;
+  border-color: transparent !important;
+}
+
+#abContactsPanel {
+  --dg-canvas: var(--dg-card);
+  background-color: var(--dg-card) !important;
+
+  & menulist {
+    background-color: var(--dg-hover) !important;
+    border: 1px solid var(--dg-stroke) !important;
+    border-radius: var(--dg-radius-s) !important;
+    color: var(--dg-text) !important;
+  }
+}
+
+/* ---- Calendar and tasks ---- */
+
+:root {
+  --viewBackground: var(--dg-card) !important;
+  --viewBorderColor: var(--dg-stroke) !important;
+  --viewCalendarHeaderBackground: transparent !important;
+  --viewTodayBackground: light-dark(#f2f7fc, #1f2c38) !important;
+  --viewTodayOffBackground: light-dark(#ebf2f9, #1b2732) !important;
+  --viewTodayWeekendBackground: light-dark(#f2f7fc, #1f2c38) !important;
+  --viewWeekendBackground: var(--dg-subtle) !important;
+  --viewOffTimeBackground: var(--dg-subtle) !important;
+  --viewMonthOtherBackground: var(--dg-subtle) !important;
+  --viewMonthDayOtherBackground: var(--dg-subtle) !important;
+  --viewMonthDayOffLabelBackground: var(--dg-subtle) !important;
+  --viewMonthWeekLabelBackground: var(--dg-canvas) !important;
+  --viewHeaderSelectedBackground: var(--dg-selected) !important;
+  --viewDayBoxSelectedBackground: light-dark(#ebf3fc, #16324a) !important;
+  --viewDayBoxOffSelectedBackground: light-dark(#e3eefa, #142c41) !important;
+  --viewDayBoxOtherSelectedBackground: light-dark(#e3eefa, #142c41) !important;
+  --viewHighlightBorderColor: transparent !important;
+  --viewDragboxBackground: var(--dg-brand) !important;
+  --calendar-view-toggle-background: var(--dg-canvas) !important;
+  --calendar-view-toggle-hover-background: var(--dg-hover) !important;
+  --calendar-view-toggle-selected-background: var(--dg-card) !important;
+  --calendar-view-toggle-selected-hover-background: var(--dg-card) !important;
+  --calendar-view-toggle-shadow-color: transparent !important;
+}
+
+calendar-minimonth {
+  --mmMainBackground: var(--dg-card) !important;
+  --mmMainBorderColor: transparent !important;
+  --mmBoxBackground: var(--dg-hover) !important;
+  --mmBoxBorderColor: transparent !important;
+  --mmBoxItemColor: var(--dg-stroke) !important;
+  --mmDayColor: var(--dg-text) !important;
+  --mmDayOtherColor: var(--dg-text-2) !important;
+  --mmDayWeekColor: var(--dg-text-2) !important;
+  --mmDayBorderRadius: var(--dg-radius-s) !important;
+  --mmDaySelectedColor: var(--dg-brand) !important;
+  --mmDaySelectedBackground: var(--dg-selected) !important;
+  --mmDaySelectedBorderColor: transparent !important;
+  --mmDaySelectedTodayBackground: var(--dg-selected) !important;
+  --mmDaySelectedTodayBorderColor: transparent !important;
+  background-color: var(--dg-card) !important;
+  border-color: transparent !important;
+  border-radius: var(--dg-radius);
+}
+
+:root #calendar-list > li.selected,
+:root #calendar-list:focus-within > li.selected {
+  background: var(--dg-card) !important;
+  border-color: transparent !important;
+  border-radius: var(--dg-radius-s);
+  color: var(--dg-text) !important;
+}
+
+#calendarContent,
+#calSidebar {
+  background-color: var(--dg-canvas) !important;
+}
+
+#calendarDisplayBox {
+  padding: 2px var(--dg-gap) var(--dg-gap) 0;
+  background-color: var(--dg-canvas);
+
+  &:-moz-locale-dir(rtl) {
+    padding: 2px 0 var(--dg-gap) var(--dg-gap);
+  }
+}
+
+#calsidebar_splitter {
+  border: none !important;
+  inline-size: var(--dg-splitter) !important;
+  margin: 0 !important;
+}
+
+#calendar-deactivated-notification-location-events notification-message,
+#calendar-deactivated-notification-location-tasks notification-message {
+  margin: 0 0 var(--dg-gap) !important;
+}
+
+#bottom-events-box,
+#calendar-task-tree,
+#calendar-task-details-container {
+  background-color: var(--dg-card) !important;
+  border: none !important;
+  border-radius: var(--dg-radius);
+  box-shadow: var(--dg-shadow);
+  overflow: clip;
+}
+
+#unifinder-searchBox,
+#task-addition-box {
+  background: transparent !important;
+  border: none !important;
+  padding: 6px 8px !important;
+}
+
+#unifinder-search-results-tree,
+#calendar-task-tree {
+  background-color: var(--dg-card) !important;
+  color: var(--dg-text);
+
+  & treecol,
+  & treecols,
+  & .tree-columnpicker-button {
+    background-color: var(--dg-card) !important;
+    color: var(--dg-text-2) !important;
+    border-color: var(--dg-stroke) !important;
+  }
+}
+
+#calendar-view-splitter,
+#calendar-task-view-splitter {
+  border: none !important;
+  background: transparent !important;
+  block-size: var(--dg-gap) !important;
+  min-block-size: var(--dg-gap) !important;
+  margin: 0 !important;
+}
+
+/* No task selected: the list reaches down to the bottom gap */
+#calendar-task-view-splitter:has(+ #calendar-task-details-container:is([collapsed="true"], [hidden])) {
+  margin-block-end: calc(-1 * var(--dg-gap)) !important;
+}
+
+#calendarViewHeader {
+  border-start-start-radius: var(--dg-radius);
+  border-start-end-radius: var(--dg-radius);
+  background-color: var(--dg-card) !important;
+  padding: 8px 12px !important;
+}
+
+#view-box {
+  background-color: var(--dg-card) !important;
+  border-end-start-radius: var(--dg-radius);
+  border-end-end-radius: var(--dg-radius);
+  overflow: clip;
+}
+
+button.calview-toggle-item[aria-selected="true"] {
+  color: var(--dg-brand) !important;
+  font-weight: 600;
+}
+
+.calendar-color-box,
+calendar-editable-item,
+calendar-event-box,
+calendar-month-day-box-item {
+  border-radius: var(--dg-radius-s) !important;
+}
+
+/* ---- Today pane ---- */
+
+#today-splitter {
+  border: none !important;
+}
+
+#today-pane-panel {
+  margin: 2px var(--dg-gap) var(--dg-gap) 0;
+  background: var(--dg-card) !important;
+  border-radius: var(--dg-radius);
+  box-shadow: var(--dg-shadow);
+  overflow: clip;
+
+  &:-moz-locale-dir(rtl) {
+    margin: 2px 0 var(--dg-gap) var(--dg-gap);
+  }
+
+  & > vbox {
+    background: transparent !important;
+  }
+
+  & > .sidebar-header {
+    min-block-size: 40px;
+    padding-inline: 8px 6px !important;
+    background: transparent !important;
+    border: none !important;
+    font-weight: 600;
+  }
+
+  & .today-subpane {
+    border-color: var(--dg-stroke) !important;
+    background-color: transparent !important;
+  }
+}
+
+#mini-day-image {
+  padding: 0 8px 8px !important;
+  background: transparent !important;
+}
+
+#agenda-toolbar {
+  padding: 8px !important;
+}
+
+#agenda {
+  padding: 4px 8px 12px !important;
+  border-block-start: none !important;
+}
+
+.agenda-date-header {
+  padding: 12px 6px 4px !important;
+  color: var(--dg-text-2) !important;
+  font-size: 0.92em;
+  font-weight: 600;
+}
+
+.agenda-listitem-details {
+  padding: 6px !important;
+  border-radius: var(--dg-radius-s);
+}
+
+#agenda,
+#agenda-panel > *,
+#todo-tab-panel,
+#today-minimonth-box,
+#unifinder-todo-tree,
+#calendar-task-tree-detail,
+.agenda-date-header {
+  background: var(--dg-card) !important;
+  color: var(--dg-text);
+  border-color: var(--dg-stroke) !important;
+}
+
+#unifinder-todo-tree :is(treecols, treecol, .tree-columnpicker-button) {
+  background-color: var(--dg-card) !important;
+  color: var(--dg-text-2) !important;
+  border-color: var(--dg-stroke) !important;
+}
+
+#unifinder-task-edit-field {
+  margin: 6px;
+}
+
+/* ---- Event and task windows ---- */
+
+:is(#calendar-event-window, #calendar-task-window) {
+  background-color: var(--dg-canvas) !important;
+
+  & :is(body, dialog, toolbox, toolbar, menubar) {
+    background: var(--dg-canvas) !important;
+    border: none !important;
+    color: var(--dg-text) !important;
+  }
+
+  & menubar > menu {
+    border-radius: var(--dg-radius-s);
+    color: var(--dg-text) !important;
+
+    &:is([_moz-menuactive], [open]) {
+      background-color: var(--dg-card) !important;
+      color: var(--dg-brand) !important;
+    }
+  }
+
+  & #event-toolbar {
+    padding: 4px 10px 8px !important;
+  }
+
+  & iframe {
+    margin: 0 var(--dg-gap);
+    border-radius: var(--dg-radius);
+    box-shadow: var(--dg-shadow);
+    overflow: clip;
+  }
+}
+
+#button-saveandclose {
+  background-color: var(--dg-action) !important;
+  color: #ffffff !important;
+  border-radius: var(--dg-radius-pill) !important;
+  padding-inline: 14px !important;
+  min-block-size: 32px;
+  font-weight: 600;
+
+  &[disabled] {
+    opacity: 0.5;
+  }
+}
+
+#calendar-event-dialog-inner,
+#calendar-task-dialog-inner {
+  background-color: var(--dg-card) !important;
+
+  & :is(input:not([type="checkbox"], [type="radio"]), menulist, editor, textarea) {
+    background-color: var(--dg-card) !important;
+    border-color: light-dark(#c8d2dc, #465563) !important;
+    border-radius: var(--dg-radius-s) !important;
+    color: var(--dg-text) !important;
+  }
+
+  & menulist::part(text-input) {
+    background-color: var(--dg-card) !important;
+    border-color: light-dark(#c8d2dc, #465563) !important;
+    color: var(--dg-text) !important;
+  }
+
+  & :is(datepicker, timepicker, calendar-datepicker, calendar-timepicker, datetimepicker) menulist[is="menulist-editable"] {
+    overflow: clip;
+  }
+
+  & :is(hr, separator, .separator, .cal-dialog-separator, #event-grid td, #event-grid-tabs) {
+    border-color: var(--dg-stroke) !important;
+  }
+
+  & tab {
+    background: transparent !important;
+    border-start-start-radius: var(--dg-radius-s) !important;
+    border-start-end-radius: var(--dg-radius-s) !important;
+
+    &[selected] {
+      background: var(--dg-hover) !important;
+      color: var(--dg-brand) !important;
+    }
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  #event-grid-tabpanel-description {
+    background-color: var(--dg-card) !important;
+    isolation: isolate;
+
+    & editor {
+      filter: contrast(1.17);
+      mix-blend-mode: lighten;
+    }
+  }
+}
+
+/* ---- Address book ---- */
+
+body > :is(#cardsPane, #detailsPane) {
+  background-color: var(--dg-card) !important;
+  border-radius: var(--dg-radius);
+  box-shadow: var(--dg-shadow);
+  overflow: clip;
+}
+
+/* No contact selected: the list takes the whole width */
+body:not(.layout-table):has(> #detailsPane[hidden]) > #cardsPane {
+  grid-column: 3 / -1;
+}
+
+#cards {
+  border-block-start-color: var(--dg-stroke) !important;
+
+  & .card-layout > td {
+    padding: 1px 8px !important;
+  }
+
+  & .card-container {
+    border-color: transparent !important;
+    box-shadow: none !important;
+  }
+
+  & .card-layout:hover .card-container {
+    background-color: var(--dg-hover) !important;
+  }
+
+  & .card-layout.selected .card-container {
+    background-color: var(--dg-selected) !important;
+    color: var(--dg-text) !important;
+  }
+}
+
+#books :is(.bookRow-container, .listRow-container) {
+  border-color: transparent !important;
+  border-radius: var(--dg-radius-s) !important;
+}
+
+#books li.selected > div {
+  box-shadow: var(--dg-shadow);
+}
+
+#books:focus-visible li.selected > div {
+  border-color: var(--dg-brand) !important;
+}
+
+#detailsBody > section {
+  background-color: var(--dg-hover) !important;
+  border-radius: var(--dg-radius) !important;
+  box-shadow: none !important;
+}
+
+/* ---- Settings and add-ons ---- */
+
+/* Settings, account settings and add-ons: only the frame can be styled */
+[id^="preferencesTabWrapper"] hbox:has(> browser),
+[id^="contentTabWrapper"] > [tabtoolbar="false"] > stack {
+  margin: 2px var(--dg-gap) var(--dg-gap) 0;
+  background-color: var(--dg-card);
+  border-radius: var(--dg-radius);
+  box-shadow: var(--dg-shadow);
+  overflow: clip;
+  isolation: isolate;
+}
+
+@media (prefers-color-scheme: dark) {
+  [id^="preferencesTabWrapper"] hbox > browser,
+  [id^="contentTabWrapper"] > [tabtoolbar="false"] > stack > browser {
+    filter: contrast(1.17);
+    mix-blend-mode: lighten;
+  }
+}
+
+/* ---- Chat ---- */
+
+#chatTabPanel {
+  padding: 2px var(--dg-gap) var(--dg-gap) 0;
+
+  /* Thunderbird always uses light text here, even in light mode. */
+  &,
+  & :is(#chat-view-toolbox, #chat-toolbar, #chat-toolbar *) {
+    color-scheme: inherit !important;
+  }
+
+  &:-moz-locale-dir(rtl) {
+    padding: 2px 0 var(--dg-gap) var(--dg-gap);
+  }
+
+  & :is(#chat-view-toolbox, #chat-toolbar) {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: var(--dg-text) !important;
+  }
+
+  & #chat-toolbar :is(toolbarbutton, label, input) {
+    color: var(--dg-text) !important;
+  }
+
+  & #chat-toolbar {
+    padding-block-end: 8px !important;
+  }
+
+  & #listPaneBox {
+    background: transparent !important;
+    border: none !important;
+  }
+
+  & #listSplitter {
+    border: none !important;
+    background: transparent !important;
+    inline-size: var(--dg-splitter) !important;
+    margin: 0 !important;
+  }
+
+  & #contextSplitter {
+    border: none !important;
+    background: transparent !important;
+    inline-size: var(--dg-gap) !important;
+    margin: 0 !important;
+  }
+
+  & :is(#chat-notification-top, #contextPane) {
+    background-color: var(--dg-card) !important;
+    border: none !important;
+    border-radius: var(--dg-radius);
+    box-shadow: var(--dg-shadow);
+    overflow: clip;
+  }
+
+  & .im-placeholder-screen {
+    background-color: var(--dg-card) !important;
+    color: var(--dg-text) !important;
+  }
+}
